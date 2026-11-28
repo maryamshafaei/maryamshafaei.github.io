@@ -103,6 +103,10 @@ section + section { border-top: 1px solid #1f2b40; }
 .card h3 { color: #c0adff; margin-bottom: 10px; }
 .card p { color: #c4c8d3; font-size: 14px; margin-bottom: 18px; }
 .card .btn { margin-top: auto; align-self: flex-start; }
+.card-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+.card-links .btn { margin-top: 0; }
+.btn-ghost { background: transparent; border: 1px solid #9b83ed; color: #c0adff; }
+.btn-ghost:hover { background: #26324a; }
 .tag {
   align-self: flex-start;
   font-size: 12px;
@@ -119,7 +123,16 @@ section + section { border-top: 1px solid #1f2b40; }
   display: block; width: 100%; max-width: 320px; aspect-ratio: 9 / 16;
   margin: 0 auto; border: 0; border-radius: 12px;
 }
-.service-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.addr {
+  display: block; word-break: break-all; user-select: all;
+  font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  background: #101827; border: 1px solid #34415a; border-radius: 8px;
+  padding: 10px 12px; margin-bottom: 14px; color: #f4f4f5;
+}
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
+.row button { font: inherit; cursor: pointer; border: 0; }
+.mail-link { color: #c0adff; word-break: break-all; font-size: 16px; margin-bottom: 18px; display: inline-block; }
+#copied { font-size: 13px; color: #9ca3af; }
 
 footer {
   text-align: center;
@@ -140,6 +153,7 @@ footer {
     <a href="#jewelry">Jewelry Videos</a>
     <a href="#language">Language Learning</a>
     <a href="#apps">Apps &amp; Tools</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -203,9 +217,6 @@ footer {
     </div>
   </div>
 
-  <div class="service-actions">
-    <a class="btn" href="pay.html">Pay with Bitcoin</a>
-  </div>
 </section>
 
 <section id="language">
@@ -227,12 +238,15 @@ footer {
 
     <div class="card">
       <span class="tag">42 lessons · 12 words each</span>
-      <h3>Vocabulary Audio Posters</h3>
+      <h3>504 Essential Words</h3>
       <p>
         Illustrated English and Istanbul Turkish vocabulary posters with audio.
         Every word comes with 10 example sentences.
       </p>
-      <a class="btn" href="audio-poster/vocab.html">Open App</a>
+      <div class="card-links">
+        <a class="btn" href="audio-poster/words504.html">Open App</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@EnglishWithMaryamshafaei" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
     </div>
   </div>
 </section>
@@ -272,9 +286,47 @@ footer {
   </div>
 </section>
 
+<section id="contact">
+  <div class="section-head">
+    <h2>Contact &amp; Payment</h2>
+    <p>Get in touch, or pay with Bitcoin.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Email</h3>
+      <p>For questions, collaborations and orders.</p>
+      <a class="mail-link" href="mailto:maryamshafaei.studio@gmail.com">maryamshafaei.studio@gmail.com</a>
+      <div class="row">
+        <a class="btn" href="mailto:maryamshafaei.studio@gmail.com">Send Email</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bitcoin (BTC) Wallet</h3>
+      <p>Send on the Bitcoin network only, then send me the transaction ID.</p>
+      <span class="addr" id="wallet">bc1qjvlwv7mtdpwl04kaw9a5st2qsmrlmug3k0nkz2</span>
+      <div class="row">
+        <button type="button" class="btn" id="copyBtn">Copy address</button>
+        <a class="btn btn-ghost" href="pay.html">Payment page</a>
+        <span id="copied" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   © 2026 Maryam Shafaei. All Rights Reserved.
 </footer>
+
+<script>
+document.getElementById("copyBtn").addEventListener("click", async function () {
+  var a = document.getElementById("wallet").textContent.trim();
+  var m = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(a); m.textContent = "Address copied"; }
+  catch (e) { m.textContent = "Select the address and copy it manually"; }
+});
+</script>
 
 </body>
 </html>

@@ -333,7 +333,7 @@ footer {
   var c = document.getElementById("waves"), ctx = c.getContext("2d");
   var hero = c.parentElement, txt = document.getElementById("heroText");
   var W = 0, H = 0, parts = [];
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; // always animate
 
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);

@@ -1,0 +1,14 @@
+# Maryam Shafaei
+
+> Official website of Maryam Shafaei: jewelry content creation and AI-powered web apps and learning tools, hosted on GitHub Pages at https://maryamshafaei.github.io/
+
+## Projects
+
+- [ScenarioLingo](https://maryamshafaei.github.io/scenario/): a scenario-based English and Istanbul Turkish learning book with audio. Real-life conversations in many scenarios, 50 sentences each.
+- [Concept House Designer](https://maryamshafaei.github.io/home-designer/): a web app that turns a land plot into house design ideas and compares them by daylight and privacy.
+- [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results and produces a report.
+- [Audio Poster Vocabulary](https://maryamshafaei.github.io/audio-poster/): English and Istanbul Turkish vocabulary posters with audio.
+
+## Contact
+
+- GitHub: https://github.com/maryamshafaei

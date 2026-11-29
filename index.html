@@ -44,10 +44,16 @@ nav a:hover { color: #c0adff; }
   text-align: center;
   padding: 50px 20px;
   background: radial-gradient(circle at top, #29365c, #101827 65%);
+  position: relative;
+  overflow: hidden;
 }
+.hero canvas { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.hero-text { max-width: 640px; }
+.hero h1, .hero p { text-shadow: 0 2px 14px rgba(16, 24, 39, 0.7); }
 .hero h1 { font-size: clamp(32px, 7vw, 55px); margin-bottom: 15px; }
 .hero h1 span { color: #b9a3ff; }
-.hero p { color: #c4c8d3; max-width: 550px; margin-bottom: 28px; }
+.hero p { color: #d5d9e4; margin-bottom: 28px; }
 .hero-video {
   display: block; width: 100%; max-width: 720px; aspect-ratio: 16 / 9;
   margin: 24px auto; border: 0; border-radius: 12px;
@@ -77,10 +83,15 @@ section + section { border-top: 1px solid #1f2b40; }
 .section-head p { color: #9ca3af; font-size: 15px; padding-left: 18px; }
 
 .about { max-width: 800px; margin: auto; text-align: center; }
-.about h2 { color: #c0adff; margin-bottom: 20px; font-size: 26px; }
+.about-name { color: #b9a3ff; font-size: clamp(30px, 6vw, 42px); line-height: 1.3; margin-bottom: 8px; }
+.about-role { color: #fff; font-size: 1.15rem; margin-bottom: 8px; }
+.about-line { border: 0; border-top: 1px solid #34415a; max-width: 560px; margin: 22px auto 26px; }
+.about-text { color: #fff; font-size: 1.1rem; max-width: 560px; margin: 0 auto 22px; }
+.about-skills { color: #fff; font-size: 1.1rem; margin-bottom: 14px; }
+.about-motto { color: #b9a3ff; font-weight: bold; font-size: 1.1rem; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .chip {
-  background: #1c293c; border: 1px solid #34415a; color: #c4b5fd;
+  background: #1c293c; border: 1px solid #34415a; color: #fff;
   padding: 6px 16px; border-radius: 30px; font-size: 13px;
 }
 
@@ -158,38 +169,36 @@ footer {
 </header>
 
 <div class="hero">
-  <h1>Hello, I'm <span>Maryam</span></h1>
-  <p>
-    Welcome to my personal website.
-    A space where I share my interests,
-    ideas, learning journey, and creative projects.
-  </p>
-  <iframe class="hero-video" src="https://www.youtube.com/embed/defHVtRctmw" title="Intro video" allowfullscreen loading="lazy"></iframe>
-  <a class="btn" href="#about">Discover More</a>
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text" id="heroText">
+      <h1>Hello, I'm <span>Maryam</span></h1>
+      <p>
+        Welcome to my personal website.
+        A creative space where ideas take shape through art,
+        technology, experimentation, and imagination.
+      </p>
+    </div>
+    <iframe class="hero-video" src="https://www.youtube.com/embed/defHVtRctmw" title="Intro video" allowfullscreen loading="lazy"></iframe>
+    <a class="btn" href="#about">Discover More</a>
+  </div>
 </div>
 
 <section id="about">
   <div class="about">
-    <h2>About Me</h2>
+    <h2 class="about-name">Maryam Shafaei</h2>
+    <p class="about-role">Jewelry Visual Artist | Creative Image &amp; Video Creator</p>
+    <hr class="about-line">
 
-    <p style="font-size:1.3rem; font-weight:bold; margin-bottom:8px;">
-      Jewelry Visual Artist | Creative Image &amp; Video Creator
-    </p>
-    <p style="margin-bottom:20px;">Business Administration graduate</p>
-
-    <p style="color:#c4b5fd; margin-bottom:28px;">
-      Calligrapher · Kung Fu Practitioner · Trader
-    </p>
-
-    <p style="margin-bottom:28px;">
+    <p class="about-text">
       I create artistic images and videos of jewelry that preserve the authentic
       character and fine details of each piece. I also make animation and write
       fiction, turning ideas into images and words.
     </p>
 
-    <p style="font-weight:bold; color:#c4b5fd;">
-      Always learning. Always creating. Always evolving.
-    </p>
+    <p class="about-skills">Calligrapher · Martial Artist · Trader</p>
+
+    <p class="about-motto">Always learning. Always creating. Always evolving.</p>
 
     <div class="chips">
       <span class="chip">Artificial Intelligence</span>
@@ -318,6 +327,70 @@ footer {
 <footer>
   © 2026 Maryam Shafaei. All Rights Reserved.
 </footer>
+
+<script>
+(function () {
+  var c = document.getElementById("waves"), ctx = c.getContext("2d");
+  var hero = c.parentElement, txt = document.getElementById("heroText");
+  var W = 0, H = 0, parts = [];
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    c.style.width = W + "px"; c.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    parts = [];
+    for (var i = 0; i < 70; i++) {
+      parts.push({ x: Math.random() * W, y: Math.random() * H * 0.55,
+                   r: Math.random() * 1.4 + 0.3, p: Math.random() * 6.28, s: Math.random() * 0.8 + 0.4 });
+    }
+  }
+
+  function ribbon(t, base, amp, k, sp, th, c1, c2, ph) {
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.beginPath();
+    var x, y;
+    for (x = 0; x <= W; x += 8) {
+      y = base + amp * Math.sin(x * k + t * sp + ph) + amp * 0.35 * Math.sin(x * k * 2.1 - t * sp * 0.7);
+      ctx.lineTo(x, y);
+    }
+    for (x = W; x >= 0; x -= 8) {
+      y = base + amp * Math.sin(x * k + t * sp + ph) + amp * 0.35 * Math.sin(x * k * 2.1 - t * sp * 0.7)
+          + th * (0.6 + 0.4 * Math.sin(x * k * 1.3 + t * sp + ph));
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+  }
+
+  function draw(ms) {
+    var t = ms / 1000;
+    ctx.clearRect(0, 0, W, H);
+    var r = txt.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    var base = r.top - h.top + r.height * 0.55;
+    ctx.globalCompositeOperation = "lighter";
+    ribbon(t, base, Math.min(60, W * 0.09), 0.012, 0.9, 34, "rgba(168,120,255,0.50)", "rgba(90,150,255,0.40)", 0);
+    ribbon(t, base + 10, Math.min(52, W * 0.08), 0.011, 0.75, 22, "rgba(120,140,255,0.45)", "rgba(190,120,255,0.35)", 1.7);
+    ribbon(t, base - 8, Math.min(44, W * 0.07), 0.014, 1.1, 10, "rgba(255,255,255,0.22)", "rgba(180,160,255,0.18)", 3.1);
+    for (var i = 0; i < parts.length; i++) {
+      var q = parts[i];
+      ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * q.s + q.p));
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.28); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  size();
+  window.addEventListener("resize", function () { size(); if (reduce) draw(1500); });
+  if (reduce) draw(1500); else requestAnimationFrame(draw);
+})();
+</script>
 
 <script>
 document.getElementById("copyBtn").addEventListener("click", async function () {

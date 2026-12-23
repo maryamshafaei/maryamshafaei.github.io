@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,178 +6,194 @@
 <meta name="description" content="FREE SUGAR — A science-based guide to understanding free sugars, added sugars, and sugar-free living.">
 <meta name="theme-color" content="#123f50">
 <title>FREE SUGAR | The Science of Sugar</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7f7;color:#173b46}
+main{max-width:900px;margin:24px auto;padding:0 12px}
+.intro{text-align:center;line-height:1.8}
+.intro h2{color:#168b91}
+#chapters{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+button,select{font:inherit;border:0;border-radius:9px;padding:11px 14px;background:#168b91;color:#fff;cursor:pointer}
+#chapters button{background:#fff;color:#123f50;text-align:left;border-left:4px solid #168b91}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:10px 0;background:#f2f7f7}
+#play{background:#ed9b35;font-weight:bold}
+#status{text-align:center;min-height:1.5em;color:#526d75}
+#pages canvas{display:block;width:100%;aspect-ratio:612/792;background:#fff;border-radius:8px;box-shadow:0 3px 15px #00000018;margin-bottom:12px;scroll-margin-top:70px}
+footer{text-align:center;padding:28px 15px;color:#638087;font-size:13px}
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f2f7f7;
-  color: #173b46;
-}
-
-header {
-  background: linear-gradient(135deg, #123f50, #168b91);
-  color: white;
-  text-align: center;
-  padding: 45px 18px;
-}
-
-h1 {
-  font-size: 36px;
-  margin: 0 0 14px;
-  letter-spacing: 3px;
-}
-
-.subtitle {
-  max-width: 750px;
-  margin: auto;
-  line-height: 1.7;
-  font-size: 17px;
-}
-
-main {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 16px;
-}
-
-.description {
-  text-align: center;
-  line-height: 1.9;
-  margin-bottom: 25px;
-}
-
-.description h2 {
-  color: #168b91;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 25px 0;
-}
-
-.actions a {
-  display: inline-block;
-  text-decoration: none;
-  padding: 14px 24px;
-  border-radius: 9px;
-  background: #168b91;
-  color: white;
-  font-weight: bold;
-}
-
-.actions a.download {
-  background: #ed9b35;
-}
-
-.reader {
-  background: white;
-  padding: 10px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #00000012;
-}
-
-.reader iframe {
-  display: block;
-  width: 100%;
-  height: 85vh;
-  min-height: 650px;
-  border: none;
-  border-radius: 8px;
-}
-
-.mobile-note {
-  text-align: center;
-  line-height: 1.7;
-  color: #526d75;
-  margin: 18px 0;
-}
-
-footer {
-  text-align: center;
-  padding: 28px 15px;
-  color: #638087;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  h1 {
-    font-size: 29px;
-  }
-
-  .reader iframe {
-    height: 75vh;
-    min-height: 500px;
-  }
-
-  .actions a {
-    width: 100%;
-    text-align: center;
-  }
-}
+header{padding:28px 16px 40px;background:#0e3b43;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.cover{width:min(320px,86vw);aspect-ratio:2/3;background:#f6efe2;color:#0e3b43;border-radius:4px 14px 14px 4px;border-left:12px solid #d9772b;box-shadow:0 22px 45px #0008;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:30px 20px}
+.cover h1{font:700 58px/.95 Fraunces,Georgia,serif;letter-spacing:1px;margin:0}
+.cover svg{width:46%}
+.cover p{font:16px/1.5 Fraunces,Georgia,serif}
+.start{background:#ed9b35;color:#102f35;font-weight:bold;font-size:19px;padding:15px 34px;border-radius:40px;text-decoration:none}
+#chapters button{font-family:Fraunces,Georgia,serif;line-height:1.4}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-
 <header>
-  <h1>FREE SUGAR</h1>
-  <div class="subtitle">
-    The Science of Free Sugars, Added Sugars,
-    and Sugar-Free Living
+  <div class="cover">
+    <h1>FREE<br>SUGAR</h1>
+    <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#d9772b" stroke-width="3"><path d="M50 14 81 32v36L50 86 19 68V32Z"/><path d="M50 14V4M81 32l10-6M81 68l10 6M50 86v10M19 68 9 74M19 32 9 26"/></svg>
+    <p>The Science of Free Sugars, Added Sugars, and Sugar-Free Living</p>
   </div>
+  <a class="start" href="#contents">Start reading</a>
 </header>
-
 <main>
-
-  <section class="description">
+  <section class="intro" id="contents">
     <h2>A Science-Based Guide</h2>
-    <p>
-      Understanding Sugar, Evaluating the Evidence,
-      and Making Informed Food Choices.
-    </p>
-    <p>
-      Scientific depth. Simple language.
-      Clear explanations. No unnecessary jargon.
-    </p>
+    <p>Understanding Sugar, Evaluating the Evidence, and Making Informed Food Choices.</p>
+    <p>Scientific depth. Simple language. Clear explanations. No unnecessary jargon.</p>
   </section>
 
-  <div class="actions">
-    <a href="./FREE_SUGAR_Designed_Edition.pdf" target="_blank">
-      READ THE BOOK
-    </a>
+  <nav id="chapters" aria-label="Chapters"></nav>
 
-    <a class="download"
-       href="./FREE_SUGAR_Designed_Edition.pdf"
-       download>
-      DOWNLOAD PDF
-    </a>
+  <div class="bar" id="reader">
+    <button id="play">Read aloud</button>
+    <select id="rate" aria-label="Reading speed">
+      <option value="0.8">Slow</option>
+      <option value="1" selected>Normal</option>
+      <option value="1.25">Fast</option>
+    </select>
   </div>
-
-  <section class="reader">
-    <iframe
-      src="./FREE_SUGAR_Designed_Edition.pdf"
-      title="FREE SUGAR — Complete Book">
-    </iframe>
-  </section>
-
-  <p class="mobile-note">
-    Scroll through the book or open the full PDF
-    to navigate directly to any page.
-  </p>
-
+  <p id="status" role="status">Loading the book…</p>
+  <div id="pages"></div>
 </main>
+<footer>FREE SUGAR — Science-Based Educational Book</footer>
 
-<footer>
-  FREE SUGAR — Science-Based Educational Book
-</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
+const FILES = ["./FREE_SUGAR_GitHub_Release_Edition.pdf", "../FREE_SUGAR_GitHub_Release_Edition.pdf"];
+const $ = id => document.getElementById(id);
+let pdf, current = 1, first = 0, observer, visible, speaking = false, session = 0;
+
+async function load() {
+  for (const url of FILES) {
+    try {
+      pdf = await pdfjsLib.getDocument({ url, isEvalSupported: false }).promise;
+      break;
+    } catch (e) {}
+  }
+  if (!pdf) { $("status").textContent = "The book could not be loaded. Please refresh."; return; }
+  $("status").textContent = "";
+  buildChapters();
+  await show(1);
+}
+
+// Show the chapter that contains page n; pages draw as they scroll into view
+async function show(n) {
+  current = Math.min(Math.max(n, 1), pdf.numPages);
+  const starts = [1, ...CHAPTERS.map(c => c[0]).filter(p => p > 1)];
+  const start = starts.filter(p => p <= current).pop();
+  const end = (starts.find(p => p > current) || pdf.numPages + 1) - 1;
+  if (start !== first) {
+    first = start;
+    if (observer) observer.disconnect();
+    visible = new Set();
+    observer = new IntersectionObserver(entries => entries.forEach(e => {
+      const p = Number(e.target.dataset.page);
+      if (e.isIntersecting) { visible.add(p); draw(e.target); }
+      else visible.delete(p);
+    }), { rootMargin: "200px 0px" });
+    $("pages").textContent = "";
+    for (let p = start; p <= end; p++) {
+      const c = document.createElement("canvas");
+      c.dataset.page = p;
+      $("pages").appendChild(c);
+      observer.observe(c);
+    }
+  }
+  $("num").textContent = "Page " + current;
+}
+
+async function draw(canvas) {
+  if (canvas.dataset.done) return;
+  canvas.dataset.done = "1";
+  const page = await pdf.getPage(Number(canvas.dataset.page));
+  const width = (canvas.clientWidth || 360) * Math.min(window.devicePixelRatio || 1, 2);
+  const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+}
+
+const pageEl = n => document.querySelector('canvas[data-page="' + n + '"]');
+
+async function pageText(n) {
+  const content = await (await pdf.getPage(n)).getTextContent();
+  return content.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
+}
+
+function addChapter(title, n) {
+  const b = document.createElement("button");
+  b.textContent = title;
+  b.onclick = async () => {
+    stop();
+    await show(n);
+    pageEl(n).scrollIntoView();
+  };
+  $("chapters").appendChild(b);
+}
+
+const CHAPTERS = [[3, "1. What Is Sugar?"], [8, "2. Free, Added and Total Sugars"], [12, "3. The Many Forms of Sugar"], [17, "4. Carbohydrates, Fiber and Food Quality"], [45, "5. Digestion and Absorption"], [63, "6. Glucose, Fructose and Sucrose Metabolism"], [78, "7. Blood Glucose, Insulin and Hormones"], [105, "8. Energy Balance and Fat Metabolism"], [124, "9. Sugar, Appetite and Body Weight"], [145, "10. Sugar and Metabolic Health"], [163, "11. Fructose, the Liver and Fatty Liver"], [182, "12. Sugar and Cardiovascular Health"], [198, "13. Sugar and Dental Health"], [214, "14. Sugar, the Brain and Cravings"], [231, "15. Where Is Sugar Hiding?"], [252, "16. Food Labels and Sugar Claims"], [267, "17. Food Industry and Marketing"], [287, "18. Sugar-Free and Low-Sugar Diets"], [304, "19. Sweeteners"], [324, "20. Sugar Alcohols and Novel Sweeteners"], [344, "21. Changing Habits and Cravings"], [364, "22. A Balanced Lower-Sugar Diet"], [394, "23. Strategies for Everyday Life"], [427, "24. Your Sugar Reduction Plan"], [447, "References"], [461, "Appendices"]];
+
+function buildChapters() {
+  CHAPTERS.forEach(([n, title]) => addChapter(title, n));
+}
+
+function stop() {
+  session++;
+  speaking = false;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  $("play").textContent = "Read aloud";
+}
+
+async function readFrom(n, id) {
+  await show(n);
+  if (id !== session) return;
+  pageEl(n).scrollIntoView();
+  const parts = (await pageText(n)).replace(new RegExp("\\s*\\b" + n + "$"), "").match(/[^.!?;:]+[.!?;:]*/g) || [];
+  // Short pieces: long ones can cut off on phones
+  const chunks = parts.flatMap(p => p.match(/.{1,180}(\s|$)|.{1,180}/g) || []);
+  let i = 0;
+  const speakNext = () => {
+    if (id !== session) return;
+    if (i >= chunks.length) {
+      if (n < pdf.numPages) readFrom(n + 1, id); else stop();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(chunks[i++]);
+    u.lang = "en-US";
+    u.rate = Number($("rate").value);
+    u.onend = speakNext;
+    u.onerror = () => { if (id === session) stop(); };
+    speechSynthesis.speak(u);
+  };
+  speakNext();
+}
+
+$("play").onclick = () => {
+  if (!pdf) return;
+  if (speaking) return stop();
+  if (!window.speechSynthesis) {
+    $("status").textContent = "This browser cannot read aloud. Try Chrome.";
+    return;
+  }
+  stop();
+  speaking = true;
+  $("play").textContent = "Stop reading";
+  // Start from the page on screen
+  const onScreen = [...(visible || [])].sort((x, y) => x - y)
+    .find(p => pageEl(p).getBoundingClientRect().bottom > 150);
+  readFrom(onScreen || current, session);
+};
+window.addEventListener("pagehide", stop);
+
+load();
+</script>
 </body>
 </html>

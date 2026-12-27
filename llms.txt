@@ -20,7 +20,7 @@ Maryam Shafaei is a creative professional whose work includes jewelry visual art
 - [Concept House Designer](https://maryamshafaei.github.io/home-designer/): Web application for exploring conceptual house layouts.
 - [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): AI-assisted blood-test analysis application.
 - [Chef](https://maryamshafaei.github.io/chef.html): Smart cooking assistant project.
-- [MasirNama](https://maryamshafaei.github.io/masirnama/): Project page.
+- [MasirNama — GitHub repository](https://github.com/maryamshafaei/masirnama): Open-source academic progress platform in early development; no public project page is listed here.
 
 ## Additional projects
 

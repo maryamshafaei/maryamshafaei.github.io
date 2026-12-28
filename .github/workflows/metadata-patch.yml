@@ -1,0 +1,61 @@
+name: Create SUGAR FREE metadata PR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update title and add only missing metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, os, subprocess
+          path = Path("free-sugar/index.html")
+          html = path.read_text(encoding="utf-8")
+          if not re.search(r'</head\s*>', html, re.I):
+              raise SystemExit("No closing head tag; refusing to edit.")
+          html, count = re.subn(r'<title>\s*FREE SUGAR\s*\|\s*The Science of Sugar\s*</title>',
+                                '<title>SUGAR FREE | The Science of Sugar</title>', html, count=1, flags=re.I)
+          if count != 1 and not re.search(r'<title>\s*SUGAR FREE\s*\|\s*The Science of Sugar\s*</title>', html, re.I):
+              raise SystemExit("Expected old title not found; refusing to edit.")
+          title = "SUGAR FREE | The Science of Sugar"
+          desc = "A science-based guide to free sugars, added sugars, and sugar-free living."
+          canonical = "https://maryamshafaei.github.io/free-sugar/"
+          tags = [
+              ('name="description"', f'<meta name="description" content="{desc}">'),
+              ('rel="canonical"', f'<link rel="canonical" href="{canonical}">'),
+              ('property="og:title"', f'<meta property="og:title" content="{title}">'),
+              ('property="og:description"', f'<meta property="og:description" content="{desc}">'),
+              ('property="og:url"', f'<meta property="og:url" content="{canonical}">'),
+              ('property="og:type"', '<meta property="og:type" content="website">'),
+              ('name="twitter:card"', '<meta name="twitter:card" content="summary">'),
+              ('name="twitter:title"', f'<meta name="twitter:title" content="{title}">'),
+              ('name="twitter:description"', f'<meta name="twitter:description" content="{desc}">'),
+          ]
+          head_end = re.search(r'</head\s*>', html, re.I)
+          head = html[:head_end.start()]
+          missing = [tag for marker, tag in tags if marker not in head]
+          if missing:
+              html = html[:head_end.start()] + "\n" + "\n".join(missing) + "\n" + html[head_end.start():]
+          path.write_text(html, encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="seo/sugar-free-metadata-${RUN_ID}"
+          git checkout -b "$BRANCH"
+          git add free-sugar/index.html
+          if git diff --cached --quiet; then echo "No metadata changes required."; exit 0; fi
+          git commit -m "Add missing SUGAR FREE SEO metadata"
+          git push origin "$BRANCH"
+          gh pr create --repo "$GH_REPOSITORY" --base main --head "$BRANCH" --title "Add missing SUGAR FREE metadata" --body "Updates the HTML title metadata to SUGAR FREE and adds only missing search/social metadata. Book content and visuals are unchanged."

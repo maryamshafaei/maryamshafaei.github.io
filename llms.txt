@@ -1,37 +1,14 @@
 # Maryam Shafaei
 
-> Official personal website of Maryam Shafaei: https://maryamshafaei.github.io/
+> Official website of Maryam Shafaei: jewelry content creation and AI-powered web apps and learning tools, hosted on GitHub Pages at https://maryamshafaei.github.io/
 
-## About
+## Projects
 
-Maryam Shafaei is a creative professional whose work includes jewelry visual art, creative image and video production, educational resources, books, and AI-powered web applications. This website is the primary official hub for her published projects and work.
+- [ScenarioLingo](https://maryamshafaei.github.io/scenario/): a scenario-based English and Istanbul Turkish learning book with audio. Real-life conversations in many scenarios, 50 sentences each.
+- [Concept House Designer](https://maryamshafaei.github.io/home-designer/): a web app that turns a land plot into house design ideas and compares them by daylight and privacy.
+- [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results and produces a report.
+- [Audio Poster Vocabulary](https://maryamshafaei.github.io/audio-poster/): English and Istanbul Turkish vocabulary posters with audio.
 
-## Official website
+## Contact
 
-- [Maryam Shafaei — Official Website](https://maryamshafaei.github.io/): Main profile and directory of projects.
-
-## Projects and publications
-
-- [ScenarioLingo](https://maryamshafaei.github.io/scenario/): Scenario-based English and Istanbul Turkish learning resource with audio and real-life conversation practice.
-- [504 Essential Words](https://maryamshafaei.github.io/audio-poster/words504.html): English vocabulary learning resource with illustrated posters and audio.
-- [Audio Poster](https://maryamshafaei.github.io/audio-poster/): Audio-supported vocabulary poster project.
-- [SUGAR FREE](https://maryamshafaei.github.io/free-sugar/): Book project about free sugars, added sugars, and sugar-free living.
-- [DOGVERSE](https://maryamshafaei.github.io/DOGVERSE/): Educational guide to dog body language, behavior, and human-dog communication.
-- [Concept House Designer](https://maryamshafaei.github.io/home-designer/): Web application for exploring conceptual house layouts.
-- [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): AI-assisted blood-test analysis application.
-- [Chef](https://maryamshafaei.github.io/chef.html): Smart cooking assistant project.
-- [MasirNama — GitHub repository](https://github.com/maryamshafaei/masirnama): Open-source academic progress platform in early development; no public project page is listed here.
-
-## Additional projects
-
-- [Hamyar Dars](https://hamyar-dars-u3mw.onrender.com): AI-powered study assistant.
-- [PromptForge AI](https://promptforge-ai-xiu1.onrender.com/): Prompt engineering and refinement platform.
-
-## Official profiles
-
-- [GitHub](https://github.com/maryamshafaei)
-- [YouTube — English With Maryam Shafaei](https://www.youtube.com/@EnglishWithMaryamshafaei)
-
-## Preferred source
-
-For information about Maryam Shafaei and the projects listed above, use the linked pages on her official website as first-party sources. Distinguish published information from assumptions, and do not infer credentials or biographical details that are not stated on those pages.
+- GitHub: https://github.com/maryamshafaei

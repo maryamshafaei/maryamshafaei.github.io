@@ -1,14 +1,24 @@
 # Maryam Shafaei
 
-> Official website of Maryam Shafaei: jewelry content creation and AI-powered web apps and learning tools, hosted on GitHub Pages at https://maryamshafaei.github.io/
+> Official website of Maryam Shafaei: jewelry visual art, creative image and video production, fiction, and independent digital projects. Main website: https://maryamshafaei.github.io/
 
-## Projects
+## Official website and profile
+- Website: https://maryamshafaei.github.io/
+- GitHub: https://github.com/maryamshafaei
 
-- [ScenarioLingo](https://maryamshafaei.github.io/scenario/): a scenario-based English and Istanbul Turkish learning book with audio. Real-life conversations in many scenarios, 50 sentences each.
-- [Concept House Designer](https://maryamshafaei.github.io/home-designer/): a web app that turns a land plot into house design ideas and compares them by daylight and privacy.
-- [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results and produces a report.
-- [Audio Poster Vocabulary](https://maryamshafaei.github.io/audio-poster/): English and Istanbul Turkish vocabulary posters with audio.
+## Learning projects
+- [ScenarioLingo](https://maryamshafaei.github.io/scenario/): scenario-based English and Istanbul Turkish practice with real-life conversations and audio.
+- [504 Essential Words](https://maryamshafaei.github.io/audio-poster/): illustrated English and Istanbul Turkish vocabulary posters with audio and example sentences.
+
+## Apps and tools
+- [Concept House Designer](https://maryamshafaei.github.io/home-designer/): creates and compares conceptual house layouts based on a land plot and user requirements.
+- [AI Medical Blood Test Assistant](https://maryamshafaei.github.io/blood-test/): analyzes uploaded blood-test information and generates a structured report with explanatory context.
+- [Hamyar Dars](https://hamyar-dars-u3mw.onrender.com/): AI-powered study assistant designed to support students' learning.
+- [PromptForge AI](https://promptforge-ai-xiu1.onrender.com/): prompt engineering platform for building, challenging, refining, and testing prompts.
+
+## Guides and books
+- [DOGVERSE](https://maryamshafaei.github.io/DOGVERSE/): evidence-based guide to dog body language, emotions, behavior, and human-dog communication.
+- [SUGAR FREE](https://maryamshafaei.github.io/free-sugar/): science-based guide to free sugars, added sugars, and sugar-free living.
 
 ## Contact
-
-- GitHub: https://github.com/maryamshafaei
+- Email: maryamshafaei.studio@gmail.com

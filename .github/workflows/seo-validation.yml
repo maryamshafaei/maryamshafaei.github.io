@@ -1,0 +1,66 @@
+name: SEO and GEO validation
+
+on:
+  push:
+    branches:
+      - main
+      - seo/technical-indexing-cleanup-2026-12
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate sitemap and indexing directives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          errors = []
+          sitemap = Path("sitemap.xml")
+          robots = Path("robots.txt")
+          if not sitemap.is_file():
+              errors.append("sitemap.xml is missing")
+          else:
+              try:
+                  root = ET.parse(sitemap).getroot()
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  urls = [e.text.strip() for e in root.findall(".//sm:loc", ns) if e.text]
+                  if not urls:
+                      errors.append("Sitemap has no URLs")
+                  if len(urls) != len(set(urls)):
+                      errors.append("Sitemap has duplicate URLs")
+                  if any(not u.startswith("https://") for u in urls):
+                      errors.append("Sitemap contains a non-HTTPS URL")
+                  print(f"Sitemap XML valid: {len(urls)} unique HTTPS URLs")
+              except Exception as exc:
+                  errors.append(f"Sitemap XML parse failed: {exc}")
+
+          if not robots.is_file():
+              errors.append("robots.txt is missing")
+          else:
+              text = robots.read_text(encoding="utf-8")
+              if "Sitemap: https://maryamshafaei.github.io/sitemap.xml" not in text:
+                  errors.append("robots.txt does not reference the sitemap")
+
+          for name in ("old.html", "pay.html"):
+              path = Path(name)
+              if not path.is_file():
+                  errors.append(f"{name} is missing")
+              elif 'name="robots" content="noindex, follow"' not in path.read_text(encoding="utf-8").lower():
+                  errors.append(f"{name} is missing noindex, follow")
+
+          if errors:
+              for error in errors:
+                  print("ERROR:", error)
+              raise SystemExit(1)
+          print("SEO technical checks passed.")
+          PY

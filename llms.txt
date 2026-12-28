@@ -9,6 +9,12 @@
 - [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results and produces a report.
 - [Audio Poster Vocabulary](https://maryamshafaei.github.io/audio-poster/): English and Istanbul Turkish vocabulary posters with audio.
 
+## Additional projects
+- [Hamyar Dars](https://hamyar-dars-u3mw.onrender.com/): an AI-powered study assistant designed to support students' learning.
+- [PromptForge AI](https://promptforge-ai-xiu1.onrender.com/): a prompt engineering platform for building, challenging, refining, and testing prompts.
+- [DOGVERSE](https://maryamshafaei.github.io/DOGVERSE/): an evidence-based guide to dog body language, emotions, behavior, and human-dog communication.
+- [SUGAR FREE](https://maryamshafaei.github.io/free-sugar/): a science-based guide to free sugars, added sugars, and sugar-free living.
+
 ## Contact
 
 - GitHub: https://github.com/maryamshafaei

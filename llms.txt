@@ -9,6 +9,10 @@
 - [Blood Test Analysis](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results and produces a report.
 - [Audio Poster Vocabulary](https://maryamshafaei.github.io/audio-poster/): English and Istanbul Turkish vocabulary posters with audio.
 
+## Additional Project
+
+- [MasirNama](https://maryamshafaei.github.io/masirnama/): an open-source student academic progress platform.
+
 ## Contact
 
 - GitHub: https://github.com/maryamshafaei

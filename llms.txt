@@ -15,6 +15,8 @@
 - [DOGVERSE](https://maryamshafaei.github.io/DOGVERSE/): an evidence-based guide to dog body language, emotions, behavior, and human-dog communication.
 - [SUGAR FREE](https://maryamshafaei.github.io/free-sugar/): a science-based guide to free sugars, added sugars, and sugar-free living.
 
+- [MasirNama](https://maryamshafaei.github.io/masirnama/): an open-source platform for recording, analyzing, and visualizing students' academic progress. Early development; not production-ready.
+
 ## Contact
 
 - GitHub: https://github.com/maryamshafaei

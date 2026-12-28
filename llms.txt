@@ -12,3 +12,8 @@
 ## Contact
 
 - GitHub: https://github.com/maryamshafaei
+- [AI Medical Blood Test Assistant](https://maryamshafaei.github.io/blood-test/): a web app that analyzes blood test results with AI agents and creates a downloadable PDF report.
+- [Hamyar Dars](https://hamyar-dars-u3mw.onrender.com/): an AI-powered study assistant designed to help students learn more effectively.
+- [PromptForge AI](https://promptforge-ai-xiu1.onrender.com/): a prompt engineering platform for building, challenging, refining, and testing prompts.
+- [DOGVERSE](https://maryamshafaei.github.io/DOGVERSE/): an evidence-based guide to dog body language, emotions, behavior, and human-dog communication.
+- [SUGAR FREE](https://maryamshafaei.github.io/free-sugar/): a science-based guide to free sugars, added sugars, and sugar-free living.

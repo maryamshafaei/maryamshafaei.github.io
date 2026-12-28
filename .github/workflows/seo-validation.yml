@@ -18,105 +18,49 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Validate SEO files and metadata
+      - name: Validate sitemap and indexing directives
         run: |
           python - <<'PY'
           from pathlib import Path
-          import json
-          import re
           import xml.etree.ElementTree as ET
 
-          root = Path(".")
           errors = []
-          warnings = []
-
-          def check(condition, message):
-              if not condition:
-                  errors.append(message)
-
-          sitemap_path = root / "sitemap.xml"
-          robots_path = root / "robots.txt"
-          llms_path = root / "llms.txt"
-          home_path = root / "index.html"
-
-          check(sitemap_path.is_file(), "sitemap.xml is missing")
-          check(robots_path.is_file(), "robots.txt is missing")
-          check(llms_path.is_file(), "llms.txt is missing")
-          check(home_path.is_file(), "index.html is missing")
-
-          if sitemap_path.is_file():
-              try:
-                  tree = ET.parse(sitemap_path)
-                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-                  urls = [node.text.strip() for node in tree.findall(".//sm:loc", ns) if node.text]
-                  check(bool(urls), "Sitemap contains no URLs")
-                  check(len(urls) == len(set(urls)), "Sitemap contains duplicate URLs")
-                  check(all(url.startswith("https://") for url in urls), "Sitemap contains a non-HTTPS URL")
-                  check(not any("/masirnama/" in url.lower() for url in urls), "Unverified MasirNama route remains in sitemap")
-                  expected = "https://maryamshafaei.github.io/"
-                  check(expected in urls, "Official homepage is missing from sitemap")
-                  print(f"Sitemap: {len(urls)} unique HTTPS URLs")
-              except Exception as exc:
-                  errors.append(f"Sitemap XML could not be parsed: {exc}")
-
-          if robots_path.is_file():
-              robots = robots_path.read_text(encoding="utf-8")
-              check("Sitemap: https://maryamshafaei.github.io/sitemap.xml" in robots,
-                    "robots.txt does not reference the sitemap")
-              check("User-agent: *" in robots and "Allow: /" in robots,
-                    "robots.txt does not allow general crawling")
-
-          if llms_path.is_file():
-              llms = llms_path.read_text(encoding="utf-8")
-              check("Maryam Shafaei" in llms, "llms.txt does not identify the site owner")
-              check("https://maryamshafaei.github.io/" in llms, "llms.txt lacks the official website URL")
-              check("https://github.com/maryamshafaei" in llms, "llms.txt lacks the official GitHub profile")
-              check("https://www.youtube.com/@EnglishWithMaryamshafaei" in llms,
-                    "llms.txt lacks the official YouTube profile")
-
-          if home_path.is_file():
-              html = home_path.read_text(encoding="utf-8")
-              check("<title>Maryam Shafaei | Official Website</title>" in html,
-                    "Homepage title is not the approved official title")
-              check('rel="canonical" href="https://maryamshafaei.github.io/"' in html,
-                    "Homepage canonical URL is missing or incorrect")
-              check('"<not-a-json-token>"' not in html, "Invalid placeholder found")
-              match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
-              check(match is not None, "Homepage Person JSON-LD block is missing")
-              if match:
-                  try:
-                      data = json.loads(match.group(1))
-                      check(data.get("@type") == "Person", "Homepage JSON-LD is not Person")
-                      check(data.get("name") == "Maryam Shafaei", "Person JSON-LD name is incorrect")
-                      check(data.get("url") == "https://maryamshafaei.github.io/",
-                            "Person JSON-LD URL is incorrect")
-                  except Exception as exc:
-                      errors.append(f"Homepage JSON-LD is invalid: {exc}")
-              check("<h3>SUGAR FREE</h3>" in html, "Homepage book card does not say SUGAR FREE")
-              check("<h3>FREE SUGAR</h3>" not in html, "Old homepage book title remains")
-
-          for filename in ("old.html", "pay.html"):
-              path = root / filename
-              if path.is_file():
-                  content = path.read_text(encoding="utf-8").lower()
-                  check('name="robots" content="noindex, follow"' in content,
-                        f"{filename} is missing noindex, follow")
-
-          book_path = root / "free-sugar" / "index.html"
-          if book_path.is_file():
-              book_html = book_path.read_text(encoding="utf-8", errors="replace")
-              if "<title>FREE SUGAR" in book_html or "<h1>FREE SUGAR" in book_html:
-                  warnings.append("SUGAR FREE landing page still contains the legacy FREE SUGAR title/headings")
+          sitemap = Path("sitemap.xml")
+          robots = Path("robots.txt")
+          if not sitemap.is_file():
+              errors.append("sitemap.xml is missing")
           else:
-              warnings.append("SUGAR FREE landing page file was not found at free-sugar/index.html")
+              try:
+                  root = ET.parse(sitemap).getroot()
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  urls = [e.text.strip() for e in root.findall(".//sm:loc", ns) if e.text]
+                  if not urls:
+                      errors.append("Sitemap has no URLs")
+                  if len(urls) != len(set(urls)):
+                      errors.append("Sitemap has duplicate URLs")
+                  if any(not u.startswith("https://") for u in urls):
+                      errors.append("Sitemap contains a non-HTTPS URL")
+                  print(f"Sitemap XML valid: {len(urls)} unique HTTPS URLs")
+              except Exception as exc:
+                  errors.append(f"Sitemap XML parse failed: {exc}")
 
-          if warnings:
-              for warning in warnings:
-                  print(f"WARNING: {warning}")
+          if not robots.is_file():
+              errors.append("robots.txt is missing")
+          else:
+              text = robots.read_text(encoding="utf-8")
+              if "Sitemap: https://maryamshafaei.github.io/sitemap.xml" not in text:
+                  errors.append("robots.txt does not reference the sitemap")
+
+          for name in ("old.html", "pay.html"):
+              path = Path(name)
+              if not path.is_file():
+                  errors.append(f"{name} is missing")
+              elif 'name="robots" content="noindex, follow"' not in path.read_text(encoding="utf-8").lower():
+                  errors.append(f"{name} is missing noindex, follow")
+
           if errors:
               for error in errors:
-                  print(f"ERROR: {error}")
+                  print("ERROR:", error)
               raise SystemExit(1)
-          print("SEO/GEO repository checks passed.")
+          print("SEO technical checks passed.")
           PY

@@ -11,7 +11,7 @@
 
 ## Additional Project
 
-- [MasirNama](https://maryamshafaei.github.io/masirnama/): an open-source student academic progress platform.
+- [MasirNama](https://maryamshafaei.github.io/masirnama/): an early-development open-source student academic progress platform; not yet production-ready.
 
 ## Contact
 

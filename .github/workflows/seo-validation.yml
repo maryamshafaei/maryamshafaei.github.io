@@ -71,13 +71,13 @@ jobs:
                   continue
 
               html = local_path.read_text(encoding="utf-8")
-              if not re.search(r"<title\\b[^>]*>.+?</title>", html, re.I | re.S):
+              if not re.search(r"<title\b[^>]*>.+?</title>", html, re.I | re.S):
                   errors.append(f"{local_path} is missing a title")
-              if not re.search(r'<meta\\b(?=[^>]*\\bname=["\\']description["\\'])(?=[^>]*\\bcontent=["\\'][^"\\']+["\\'])[^>]*>', html, re.I):
+              if not re.search(r'<meta\b(?=[^>]*\bname=["\']description["\'])(?=[^>]*\bcontent=["\'][^"\']+["\'])[^>]*>', html, re.I):
                   errors.append(f"{local_path} is missing a meta description")
 
               canonical = re.search(
-                  r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+                  r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+)["\'])[^>]*>',
                   html,
                   re.I
               )

@@ -87,7 +87,7 @@ jobs:
                   errors.append(f"{local_path} canonical URL does not match sitemap URL")
 
           for bot in ("OAI-SearchBot", "PerplexityBot", "ClaudeBot"):
-              if f"User-agent: {bot}" not in robots_text:
+              if f"User-agent: {bot}" not in text:
                   errors.append(f"robots.txt does not explicitly allow {bot}")
 
           for name in ("old.html", "pay.html"):

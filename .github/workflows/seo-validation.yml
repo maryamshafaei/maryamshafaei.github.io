@@ -64,9 +64,12 @@ jobs:
               if parsed.path in separately_deployed:
                   continue
               page_path = unquote(parsed.path)
-              local_path = Path(page_path.lstrip("/") or "index.html")
-              if page_path.endswith("/"):
-                  local_path = local_path / "index.html"
+              if page_path == "/":
+                  local_path = Path("index.html")
+              elif page_path.endswith("/"):
+                  local_path = Path(page_path.lstrip("/")) / "index.html"
+              else:
+                  local_path = Path(page_path.lstrip("/"))
               if not local_path.is_file():
                   errors.append(f"Sitemap URL has no local HTML file: {url}")
                   continue

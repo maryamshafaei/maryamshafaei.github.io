@@ -51,6 +51,45 @@ jobs:
               if "Sitemap: https://maryamshafaei.github.io/sitemap.xml" not in text:
                   errors.append("robots.txt does not reference the sitemap")
 
+          # Validate discoverable pages that are maintained in this repository.
+          import re
+          from urllib.parse import unquote, urlparse
+
+          separately_deployed = {"/DOGVERSE/", "/masirnama/"}
+          for url in urls:
+              parsed = urlparse(url)
+              if parsed.netloc != "maryamshafaei.github.io":
+                  continue
+              if parsed.path in separately_deployed:
+                  continue
+              page_path = unquote(parsed.path)
+              local_path = Path(page_path.lstrip("/") or "index.html")
+              if page_path.endswith("/"):
+                  local_path = local_path / "index.html"
+              if not local_path.is_file():
+                  errors.append(f"Sitemap URL has no local HTML file: {url}")
+                  continue
+
+              html = local_path.read_text(encoding="utf-8")
+              if not re.search(r"<title\\b[^>]*>.+?</title>", html, re.I | re.S):
+                  errors.append(f"{local_path} is missing a title")
+              if not re.search(r'<meta\\b(?=[^>]*\\bname=["\\']description["\\'])(?=[^>]*\\bcontent=["\\'][^"\\']+["\\'])[^>]*>', html, re.I):
+                  errors.append(f"{local_path} is missing a meta description")
+
+              canonical = re.search(
+                  r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+                  html,
+                  re.I
+              )
+              if not canonical:
+                  errors.append(f"{local_path} is missing a canonical URL")
+              elif canonical.group(1).rstrip("/") != url.rstrip("/"):
+                  errors.append(f"{local_path} canonical URL does not match sitemap URL")
+
+          for bot in ("OAI-SearchBot", "PerplexityBot", "ClaudeBot"):
+              if f"User-agent: {bot}" not in robots_text:
+                  errors.append(f"robots.txt does not explicitly allow {bot}")
+
           for name in ("old.html", "pay.html"):
               path = Path(name)
               if not path.is_file():

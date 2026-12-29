@@ -331,6 +331,15 @@ footer {
     <a class="btn" href="free-sugar/">Read Book</a>
     </div>
 
+    <div class="card">
+      <h3>MasirNama</h3>
+      <p>
+        An open-source platform for recording, analyzing, and visualizing students' academic progress.
+        Early development; not production-ready.
+      </p>
+      <a class="btn" href="masirnama/">Explore Project</a>
+    </div>
+
   </div>
 </section>
 
@@ -372,7 +381,7 @@ footer {
   var c = document.getElementById("waves"), ctx = c.getContext("2d");
   var hero = c.parentElement, txt = document.getElementById("heroText");
   var W = 0, H = 0, parts = [];
-  var reduce = false; // always animate
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);

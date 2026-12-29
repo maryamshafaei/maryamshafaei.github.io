@@ -44,11 +44,12 @@ jobs:
               except Exception as exc:
                   errors.append(f"Sitemap XML parse failed: {exc}")
 
+          robots_text = ""
           if not robots.is_file():
               errors.append("robots.txt is missing")
           else:
-              text = robots.read_text(encoding="utf-8")
-              if "Sitemap: https://maryamshafaei.github.io/sitemap.xml" not in text:
+              robots_text = robots.read_text(encoding="utf-8")
+              if "Sitemap: https://maryamshafaei.github.io/sitemap.xml" not in robots_text:
                   errors.append("robots.txt does not reference the sitemap")
 
           # Validate discoverable pages that are maintained in this repository.
@@ -87,7 +88,7 @@ jobs:
                   errors.append(f"{local_path} canonical URL does not match sitemap URL")
 
           for bot in ("OAI-SearchBot", "PerplexityBot", "ClaudeBot"):
-              if f"User-agent: {bot}" not in text:
+              if f"User-agent: {bot}" not in robots_text:
                   errors.append(f"robots.txt does not explicitly allow {bot}")
 
           for name in ("old.html", "pay.html"):
